@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاضرات الهندسة الكهربائية - Electrical Engineering</title>
+    <style>
+        :root {
+            --primary-color: #1a252f;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --bg-color: #ecf0f1;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --light-text: #7f8c8d;
+            --border-radius: 15px;
+            --shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 50px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lecture-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            border-top: 6px solid var(--secondary-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .lecture-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            color: white;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 2em;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            font-size: 1.5em;
+            border-right: 4px solid var(--accent-color);
+            padding-right: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e8f4f8;
+        }
+
+        /* Professional Math Formulas */
+        .formula-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .formula-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+        }
+
+        .formula-block {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px 0;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            border-left: 4px solid var(--accent-color);
+            direction: ltr;
+        }
+
+        .formula-step {
+            margin: 8px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .formula-line {
+            border-bottom: 2px solid var(--secondary-color);
+            margin: 10px 0;
+        }
+
+        .math-fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+            margin: 0 5px;
+        }
+
+        .math-fraction .numerator {
+            border-bottom: 2px solid currentColor;
+            display: block;
+            padding: 0 5px;
+        }
+
+        .math-fraction .denominator {
+            display: block;
+            padding: 0 5px;
+        }
+
+        .math-sup {
+            font-size: 0.7em;
+            vertical-align: super;
+        }
+
+        .math-sub {
+            font-size: 0.7em;
+            vertical-align: sub;
+        }
+
+        .math-symbol {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            border: 2px solid var(--warning-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: var(--warning-color);
+            margin-bottom: 15px;
+            display: block;
+            font-size: 1.2em;
+        }
+
+        /* Professional Circuit Diagrams */
+        .circuit-container {
+            background: #f8f9fa;
+            border: 3px solid #dee2e6;
+            border-radius: 12px;
+            padding: 40px;
+            margin: 30px 0;
+            text-align: center;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .circuit-svg {
+            max-width: 100%;
+            height: auto;
+            display: inline-block;
+        }
+
+        .wire {
+            stroke: #2c3e50;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .component-box {
+            stroke: #2c3e50;
+            stroke-width: 2.5;
+            fill: #ffffff;
+        }
+
+        .resistor {
+            stroke: #2c3e50;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .voltage-source {
+            stroke: #2c3e50;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .current-source {
+            stroke: #2c3e50;
+            stroke-width: 2.5;
+            fill: #ffffff;
+        }
+
+        .node {
+            fill: #2c3e50;
+        }
+
+        .label {
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            fill: #2c3e50;
+            font-weight: bold;
+        }
+
+        .polarity {
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+            fill: #e74c3c;
+            font-weight: bold;
+        }
+
+        .value-label {
+            font-family: 'Arial', sans-serif;
+            font-size: 14px;
+            fill: #7f8c8d;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .credits {
+            font-size: 1em;
+            margin-top: 15px;
+            opacity: 0.9;
+            direction: ltr;
+        }
+
+        ul {
+            padding-right: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--secondary-color);
+        }
+
+        .summary-table {
+            background: linear-gradient(135deg, #e8f8f5, #d5f5e3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .summary-table table {
+            margin: 0;
+            box-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            .lecture-card { padding: 25px; }
+            table { font-size: 0.85em; }
+            h2 { font-size: 1.5em; }
+            h3 { font-size: 1.2em; }
+            .formula-block { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الهندسة الكهربائية</h1>
+        <p>Electrical Engineering Lecture Notes</p>
+        <p style="font-size: 1em; margin-top: 10px;">كلية الهندسة | College of Engineering</p>
+    </header>
+
+    <!-- Lecture 1 -->
+    <div class="lecture-card">
+        <span class="badge">المحاضرة الأولى</span>
+        <h2>1.1 نظام الوحدات (System of Units)</h2>
+        <p>الوحدات الأساسية المستخدمة في الهندسة الكهربائية:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>الكمية (Quantity)</th>
+                    <th>الوحدة الأساسية (Basic Unit)</th>
+                    <th>الرمز (Symbol)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>الطول (Length)</td><td>متر (meter)</td><td>m</td></tr>
+                <tr><td>الكتلة (Mass)</td><td>كيلوجرام (kilogram)</td><td>Kg</td></tr>
+                <tr><td>الزمن (Time)</td><td>ثانية (second)</td><td>s</td></tr>
+                <tr><td>التيار الكهربائي (Electric current)</td><td>أمبير (ampere)</td><td>A</td></tr>
+                <tr><td>درجة الحرارة (Temperature)</td><td>كلفن (kelvin)</td><td>K</td></tr>
+            </tbody>
+        </table>
+
+        <h3>1.2 الشحنة الكهربائية (Electric Charge)</h3>
+        <p>الشحنة الكهربائية (q): هي خاصية كهربائية للجسيمات الذرية التي تتكون منها المادة، وتقاس بالكولوم (C).</p>
+        
+        <div class="formula-container">
+            <div class="formula-title">الشحنة الأولية للإلكترون:</div>
+            <div class="formula-block">
+                e = -1.602 × 10<sup>-19</sup> C
+            </div>
+            <div class="formula-step">
+                1 Coulomb = 6.242 × 10<sup>18</sup> electrons
+            </div>
+        </div>
+
+        <div class="formula-container">
+            <div class="formula-title">حساب الشحنة الكهربائية:</div>
+            <div class="formula-block">
+                Q = I · t
+            </div>
+            <div class="formula-step">
+                حيث:<br>
+                Q = الشحنة الكهربائية (Coulomb)<br>
+                I = التيار الكهربائي (Ampere)<br>
+                t = الزمن (Second)
+            </div>
+        </div>
+
+        <h3>1.3 التيار الكهربائي (Current)</h3>
+        <p>التيار الكهربائي: هو معدل تدفق الشحنة الكهربائية مع الزمن.</p>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                i = <div class="math-fraction">
+                    <span class="numerator">dq</span>
+                    <span class="denominator">dt</span>
+                </div>
+            </div>
+            <div class="formula-step">
+                1 A = 1 C/s
+            </div>
+        </div>
+
+        <ul>
+            <li><strong>تيار مستمر (DC):</strong> تيار يبقى ثابتاً مع الزمن.</li>
+            <li><strong>تيار متردد (AC):</strong> تيار يتغير جيبيًا مع الزمن (عكس الاتجاه).</li>
+        </ul>
+
+        <div class="example-box">
+            <span class="example-title">مثال 1:</span>
+            موصل يحمل تيارًا ثابتًا مقداره 5 أمبير. كم عدد الإلكترونات التي تمر بنقطة ثابتة في دقيقة واحدة؟
+            
+            <div class="formula-container" style="margin-top: 15px;">
+                <div class="formula-title">الحل:</div>
+                <div class="formula-step">
+                    Q = I · t = 5 A × 60 s = 300 C
+                </div>
+                <div class="formula-step">
+                    عدد الإلكترونات = 
+                    <div class="math-fraction">
+                        <span class="numerator">300 C</span>
+                        <span class="denominator">1.602 × 10<sup>-19</sup> C/electron</span>
+                    </div>
+                    = 1.87 × 10<sup>21</sup> electrons/min
+                </div>
+            </div>
+        </div>
+
+        <h3>1.4 الجهد الكهربائي (Voltage)</h3>
+        <p>الجهد (أو فرق الجهد) هو الطاقة اللازمة لتحريك وحدة شحنة عبر عنصر، ويقاس بالفولت (V).</p>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                v = <div class="math-fraction">
+                    <span class="numerator">dw</span>
+                    <span class="denominator">dq</span>
+                </div>
+            </div>
+            <div class="formula-step">
+                حيث:<br>
+                w = الطاقة (Joule)<br>
+                q = الشحنة (Coulomb)
+            </div>
+        </div>
+
+        <h3>1.5 القدرة والطاقة (Power and Energy)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-title">القدرة الكهربائية:</div>
+            <div class="formula-block">
+                p = <div class="math-fraction">
+                    <span class="numerator">dw</span>
+                    <span class="denominator">dt</span>
+                </div> = v · i
+            </div>
+            <div class="formula-step">
+                الوحدة: Watt (W)
+            </div>
+        </div>
+
+        <div class="formula-container">
+            <div class="formula-title">الطاقة الكهربائية:</div>
+            <div class="formula-block">
+                w = ∫ p dt = ∫ v · i dt
+            </div>
+            <div class="formula-step">
+                الوحدة: Joule (J)
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 2 -->
+    <div class="lecture-card">
+        <span class="badge">المحاضرة الثانية</span>
+        <h2>القوانين الأساسية (Basic Laws)</h2>
+        
+        <h3>1. المقاومة الكهربائية (Resistance)</h3>
+        <p>المقاومة (R) هي قدرة العنصر على مقاومة تدفق التيار الكهربائي، وتقاس بالأوم (Ω).</p>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                R = ρ · <div class="math-fraction">
+                    <span class="numerator">L</span>
+                    <span class="denominator">A</span>
+                </div>
+            </div>
+            <div class="formula-step">
+                حيث:<br>
+                ρ = المقاومية النوعية (Ω·m)<br>
+                L = طول الموصل (m)<br>
+                A = مساحة المقطع العرضي (m²)
+            </div>
+        </div>
+
+        <h3>2. قانون أوم (Ohm's Law)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                V = I · R
+            </div>
+            <div class="formula-line"></div>
+            <div class="formula-step">
+                I = <div class="math-fraction">
+                    <span class="numerator">V</span>
+                    <span class="denominator">R</span>
+                </div>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                R = <div class="math-fraction">
+                    <span class="numerator">V</span>
+                    <span class="denominator">I</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="formula-container">
+            <div class="formula-title">القدرة المبددة في المقاومة:</div>
+            <div class="formula-block">
+                P = V · I = I² · R = <div class="math-fraction">
+                    <span class="numerator">V²</span>
+                    <span class="denominator">R</span>
+                </div>
+            </div>
+        </div>
+
+        <h3>3. الموصلية (Conductance)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                G = <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">R</span>
+                </div>
+            </div>
+            <div class="formula-step">
+                الوحدة: Siemens (S)
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 3 -->
+    <div class="lecture-card">
+        <span class="badge">المحاضرة الثالثة</span>
+        <h2>قوانين كيرشوف (Kirchhoff's Laws)</h2>
+
+        <h3>4. العقد، الفروع، والحلقات</h3>
+        
+        <div class="formula-container">
+            <div class="formula-title">النظرية الأساسية لطوبولوجيا الشبكات:</div>
+            <div class="formula-block">
+                b = l + n - 1
+            </div>
+            <div class="formula-step">
+                حيث:<br>
+                b = عدد الفروع (branches)<br>
+                l = عدد الحلقات المستقلة (independent loops)<br>
+                n = عدد العقد (nodes)
+            </div>
+        </div>
+
+        <h3>5. قانون كيرشوف للتيار (KCL)</h3>
+        <p>المجموع الجبري للتيارات عند أي عقدة يساوي صفر.</p>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                <div style="font-size: 0.9em; margin-bottom: 10px;">∑ I<sub>entering</sub> = ∑ I<sub>leaving</sub></div>
+                <div class="formula-line"></div>
+                <div style="font-size: 0.9em; margin-top: 10px;">
+                    <span style="display: inline-block; vertical-align: middle;">N</span>
+                    <span style="font-size: 0.7em; margin-left: -8px;">∑</span>
+                    <span style="display: inline-block; vertical-align: middle; margin-left: 5px;">I<sub>n</sub> = 0</span>
+                    <br>
+                    <span style="font-size: 0.6em; margin-left: 3px;">n=1</span>
+                </div>
+            </div>
+            <div class="formula-step">
+                التيار الداخل: موجب (+)<br>
+                التيار الخارج: سالب (-)
+            </div>
+        </div>
+
+        <h3>6. قانون كيرشوف للجهد (KVL)</h3>
+        <p>المجموع الجبري للجهود في أي حلقة مغلقة يساوي صفر.</p>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                <div style="font-size: 0.9em; margin-bottom: 10px;">∑ V = 0</div>
+                <div class="formula-line"></div>
+                <div style="font-size: 0.9em; margin-top: 10px;">
+                    <span style="display: inline-block; vertical-align: middle;">M</span>
+                    <span style="font-size: 0.7em; margin-left: -8px;">∑</span>
+                    <span style="display: inline-block; vertical-align: middle; margin-left: 5px;">V<sub>m</sub> = 0</span>
+                    <br>
+                    <span style="font-size: 0.6em; margin-left: 3px;">m=1</span>
+                </div>
+            </div>
+            <div class="formula-step">
+                ارتفاع الجهد (+) | انخفاض الجهد (-)
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 4 -->
+    <div class="lecture-card">
+        <span class="badge">المحاضرة الرابعة</span>
+        <h2>المقاومات المتسلسلة وقاسم الجهد</h2>
+
+        <h3>المقاومات على التوالي (Series Resistors)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-title">المقاومة الكلية:</div>
+            <div class="formula-block">
+                R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> + ... + R<sub>N</sub>
+            </div>
+            <div class="formula-step">
+                للمقاومات المتساوية: R<sub>T</sub> = N · R
+            </div>
+        </div>
+
+        <h3>قاعدة قاسم الجهد (Voltage Divider Rule - VDR)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                V<sub>x</sub> = V<sub>total</sub> · <div class="math-fraction">
+                    <span class="numerator">R<sub>x</sub></span>
+                    <span class="denominator">R<sub>T</sub></span>
+                </div>
+            </div>
+            <div class="formula-step">
+                لمقاومتين:<br>
+                V<sub>1</sub> = V · <div class="math-fraction">
+                    <span class="numerator">R<sub>1</sub></span>
+                    <span class="denominator">R<sub>1</sub> + R<sub>2</sub></span>
+                </div>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                V<sub>2</sub> = V · <div class="math-fraction">
+                    <span class="numerator">R<sub>2</sub></span>
+                    <span class="denominator">R<sub>1</sub> + R<sub>2</sub></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="example-box">
+            <span class="example-title">مثال:</span>
+            إذا كان V = 45V، R₁ = 2kΩ، R₂ = 5kΩ، R₃ = 8kΩ
+            
+            <div class="formula-container" style="margin-top: 15px;">
+                <div class="formula-step">
+                    R<sub>T</sub> = 2 + 5 + 8 = 15 kΩ
+                </div>
+                <div class="formula-step">
+                    V<sub>1</sub> = 45 × <div class="math-fraction">
+                        <span class="numerator">2</span>
+                        <span class="denominator">15</span>
+                    </div> = 6 V
+                </div>
+                <div class="formula-step">
+                    V<sub>3</sub> = 45 × <div class="math-fraction">
+                        <span class="numerator">8</span>
+                        <span class="denominator">15</span>
+                    </div> = 24 V
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 5 -->
+    <div class="lecture-card">
+        <span class="badge">المحاضرة الخامسة</span>
+        <h2>المقاومات المتوازية وقاسم التيار</h2>
+
+        <h3>المقاومات على التوازي (Parallel Resistors)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-title">المقاومة الكلية:</div>
+            <div class="formula-block">
+                <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">R<sub>T</sub></span>
+                </div> = 
+                <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">R<sub>1</sub></span>
+                </div> + 
+                <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">R<sub>2</sub></span>
+                </div> + 
+                <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">R<sub>3</sub></span>
+                </div> + ...
+            </div>
+            <div class="formula-step">
+                لمقاومتين فقط:<br>
+                R<sub>T</sub> = <div class="math-fraction">
+                    <span class="numerator">R<sub>1</sub> · R<sub>2</sub></span>
+                    <span class="denominator">R<sub>1</sub> + R<sub>2</sub></span>
+                </div>
+            </div>
+        </div>
+
+        <h3>قاعدة قاسم التيار (Current Divider Rule - CDR)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-block">
+                I<sub>x</sub> = I<sub>total</sub> · <div class="math-fraction">
+                    <span class="numerator">R<sub>T</sub></span>
+                    <span class="denominator">R<sub>x</sub></span>
+                </div>
+            </div>
+            <div class="formula-step">
+                لمقاومتين:<br>
+                I<sub>1</sub> = I<sub>T</sub> · <div class="math-fraction">
+                    <span class="numerator">R<sub>2</sub></span>
+                    <span class="denominator">R<sub>1</sub> + R<sub>2</sub></span>
+                </div>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                I<sub>2</sub> = I<sub>T</sub> · <div class="math-fraction">
+                    <span class="numerator">R<sub>1</sub></span>
+                    <span class="denominator">R<sub>1</sub> + R<sub>2</sub></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="example-box">
+            <span class="example-title">مثال:</span>
+            إذا كان I<sub>T</sub> = 6A، R₁ = 4kΩ، R₂ = 8kΩ
+            
+            <div class="formula-container" style="margin-top: 15px;">
+                <div class="formula-step">
+                    I<sub>2</sub> = 6 × <div class="math-fraction">
+                        <span class="numerator">4</span>
+                        <span class="denominator">4 + 8</span>
+                    </div> = 6 × <div class="math-fraction">
+                        <span class="numerator">4</span>
+                        <span class="denominator">12</span>
+                    </div> = 2 A
+                </div>
+            </div>
+        </div>
+
+        <h3>الموصلية (Conductance)</h3>
+        
+        <div class="formula-container">
+            <div class="formula-step">
+                <strong>على التوالي:</strong><br>
+                <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">G<sub>T</sub></span>
+                </div> = 
+                <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">G<sub>1</sub></span>
+                </div> + 
+                <div class="math-fraction">
+                    <span class="numerator">1</span>
+                    <span class="denominator">G<sub>2</sub></span>
+                </div> + ...
+            </div>
+            <div class="formula-line"></div>
+            <div class="formula-step">
+                <strong>على التوازي:</strong><br>
+                G<sub>T</sub> = G<sub>1</sub> + G<sub>2</sub> + G<sub>3</sub> + ...
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h3 style="margin: 0; font-size: 1.8em;">تمت البرمجة بواسطة: علي عدنان كاظم</h3>
+        <p style="margin: 10px 0; font-size: 1.2em;">Programmed by: Ali Adnan Kazem</p>
+        <div class="credits">
+            © 2026 All Rights Reserved | جميع الحقوق محفوظة
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
